@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oasis Tote — Your Daily Carry, Reimagined.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #faf8f4;
+      color: #2c2c2c;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a09888;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f4f1ea;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 20% 90%, rgba(194,178,128,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 50% at 80% 10%, rgba(194,178,128,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 120% 80% at 50% 50%, rgba(244,241,234,1) 0%, rgba(244,241,234,0.6) 100%);
+      pointer-events: none;
+    }
+    .hero__decor {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero__decor-line {
+      position: absolute;
+      width: 1px;
+      background: rgba(194,178,128,0.12);
+    }
+    .hero__decor-line:nth-child(1) { left: 12%; top: 0; bottom: 0; }
+    .hero__decor-line:nth-child(2) { left: 38%; top: 0; bottom: 0; }
+    .hero__decor-line:nth-child(3) { right: 28%; top: 0; bottom: 0; }
+    .hero__decor-line:nth-child(4) { right: 8%; top: 0; bottom: 0; }
+    .hero__inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      padding: 40px 24px;
+      margin: 0 auto;
+    }
+    .hero__content { max-width: 520px; }
+    .hero__eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c2b280;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .hero__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    .hero__title em { font-style: italic; color: #c2b280; }
+    .hero__sub {
+      font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+      font-weight: 300;
+      color: #5a5548;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #c2b280;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      padding: 16px 36px;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+    .hero__cta:hover { background: #b09e6a; transform: translateY(-1px); }
+    .hero__cta:active { transform: translateY(0); }
+    .hero__cta svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .hero__visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero__visual-inner {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 3 / 4;
+    }
+    .hero__bag-svg { width: 100%; height: 100%; }
+    .hero__badge {
+      position: absolute;
+      bottom: 10%;
+      right: -4%;
+      background: #fff;
+      padding: 12px 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5a5548;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+    .hero__badge strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #c2b280;
+    }
+    @media (max-width: 820px) {
+      .hero__inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero__content { max-width: 100%; margin: 0 auto; }
+      .hero__sub { margin-left: auto; margin-right: auto; }
+      .hero__visual { margin-top: 20px; }
+      .hero__visual-inner { max-width: 300px; }
+    }
+    @media (max-width: 480px) {
+      .hero { min-height: auto; padding: 80px 0 40px; }
+      .hero__visual-inner { max-width: 240px; }
+    }
+    .trust-bar {
+      background: #f0ece4;
+      padding: 20px 0;
+      border-top: 1px solid rgba(194,178,128,0.15);
+      border-bottom: 1px solid rgba(194,178,128,0.15);
+    }
+    .trust-bar__inner {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .trust-bar__item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #5a5548;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .trust-bar__item svg { width: 18px; height: 18px; stroke: #c2b280; fill: none; stroke-width: 1.5; }
+    section { padding: 100px 0; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: #7a7568;
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .comparison { background: #f4f1ea; }
+    .comparison .container { max-width: 960px; }
+    .comparison__header { text-align: center; margin-bottom: 56px; }
+    .comparison__header .section-desc { margin: 0 auto; }
+    .comparison__table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid rgba(194,178,128,0.2);
+      background: #fff;
+    }
+    .comparison__table-header {
+      padding: 20px 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 2px solid #c2b280;
+    }
+    .comparison__table-header:first-child { background: #faf8f4; color: #a09888; }
+    .comparison__table-header:last-child { background: #c2b280; color: #fff; }
+    .comparison__row { display: contents; }
+    .comparison__cell {
+      padding: 18px 24px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(194,178,128,0.12);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .comparison__cell:first-child { background: #faf8f4; color: #7a7568; }
+    .comparison__cell:last-child { color: #2c2c2c; }
+    .comparison__check { color: #c2b280; flex-shrink: 0; }
+    .comparison__cross { color: #ccc; flex-shrink: 0; }
+    .comparison__footer {
+      grid-column: 1 / -1;
+      padding: 24px;
+      text-align: center;
+      background: #faf8f4;
+      border-top: 2px solid #c2b280;
+    }
+    .comparison__footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: #c2b280;
+      font-size: 0.9rem;
+      transition: gap 0.2s;
+    }
+    .comparison__footer a:hover { gap: 10px; }
+    .comparison__footer svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    @media (max-width: 640px) {
+      .comparison__table { grid-template-columns: 1fr; }
+      .comparison__table-header:first-child { display: none; }
+      .comparison__cell:first-child {
+        background: transparent;
+        font-weight: 600;
+        color: #2c2c2c;
+        padding-bottom: 4px;
+        border-bottom: none;
+        font-size: 0.8rem;
+      }
+      .comparison__cell:last-child {
+        padding-top: 4px;
+        border-bottom: 1px solid rgba(194,178,128,0.12);
+      }
+    }
+    .features { background: #fff; }
+    .features__header { text-align: center; margin-bottom: 60px; }
+    .features__header .section-desc { margin: 0 auto; }
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      text-align: center;
+      padding: 48px 28px 40px;
+      background: #faf8f4;
+      border: 1px solid rgba(194,178,128,0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(194,178,128,0.12);
+    }
+    .feature-card__icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f4f1ea;
+      border-radius: 50%;
+    }
+    .feature-card__icon svg { width: 32px; height: 32px; stroke: #c2b280; fill: none; stroke-width: 1.2; }
+    .feature-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+    .feature-card__desc {
+      font-size: 0.88rem;
+      color: #7a7568;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    @media (max-width: 768px) {
+      .features__grid { grid-template-columns: 1fr; max-width: 400px; }
+    }
+    .subscribe {
+      background: #f4f1ea;
+      text-align: center;
+      padding: 100px 0;
+    }
+    .subscribe__inner { max-width: 520px; margin: 0 auto; }
+    .subscribe .section-title { margin-bottom: 16px; }
+    .subscribe .section-desc { margin: 0 auto 32px; }
+    .subscribe__form {
+      display: flex;
+      gap: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      border: 1px solid rgba(194,178,128,0.3);
+      background: #fff;
+    }
+    .subscribe__form input {
+      flex: 1;
+      border: none;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      color: #2c2c2c;
+      background: transparent;
+      outline: none;
+    }
+    .subscribe__form input::placeholder { color: #b0a898; font-weight: 300; }
+    .subscribe__form button {
+      background: #c2b280;
+      color: #fff;
+      border: none;
+      padding: 16px 28px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .subscribe__form button:hover { background: #b09e6a; }
+    .subscribe__note {
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: #a09888;
+    }
+    @media (max-width: 480px) {
+      .subscribe__form { flex-direction: column; }
+      .subscribe__form button { padding: 14px 20px; }
+    }
+    .site-footer {
+      background: #1a1a1a;
+      color: #8a8578;
+      padding: 48px 0 36px;
+      font-size: 0.8rem;
+    }
+    .site-footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .site-footer__brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #c2b280;
+      letter-spacing: 0.04em;
+    }
+    .site-footer__links { display: flex; gap: 24px; }
+    .site-footer__links a { color: #8a8578; transition: color 0.2s; }
+    .site-footer__links a:hover { color: #c2b280; }
+    .site-footer__copy {
+      width: 100%; text-align: center; margin-top: 24px;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    @media (max-width: 560px) {
+      .site-footer__inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero__decor">
+      <div class="hero__decor-line"></div>
+      <div class="hero__decor-line"></div>
+      <div class="hero__decor-line"></div>
+      <div class="hero__decor-line"></div>
+    </div>
+    <div class="hero__inner">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Limited Edition</p>
+        <h1 class="hero__title">Oasis:<br>Your Daily Carry,<br><em>Reimagined.</em></h1>
+        <p class="hero__sub">Water-resistant, modular compartments, 100% organic cotton canvas. Designed for the modern commute — where sustainability meets everyday utility.</p>
+        <button class="hero__cta" onclick="document.getElementById('subscribe').scrollIntoView({behavior:'smooth'})">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Shop Oasis Tote — $79
+        </button>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__visual-inner">
+          <svg class="hero__bag-svg" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bag-body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ddd5c4"/>
+                <stop offset="100%" stop-color="#c2b280"/>
+              </linearGradient>
+              <linearGradient id="bag-handle" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c2b280"/>
+                <stop offset="100%" stop-color="#a89560"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="150" cy="370" rx="100" ry="12" fill="rgba(0,0,0,0.04)"/>
+            <path d="M115 55 Q115 15 150 10 Q185 15 185 55" stroke="url(#bag-handle)" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M115 55 Q115 15 150 10 Q185 15 185 55" stroke="url(#bag-handle)" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(0, 50)"/>
+            <path d="M90 110 L210 110 L225 360 L75 360 Z" fill="url(#bag-body)" stroke="#b5a070" stroke-width="1.5"/>
+            <path d="M90 110 L100 360" stroke="rgba(181,160,112,0.3)" stroke-width="1"/>
+            <path d="M210 110 L200 360" stroke="rgba(181,160,112,0.3)" stroke-width="1"/>
+            <line x1="92" y1="150" x2="208" y2="150" stroke="rgba(181,160,112,0.15)" stroke-width="1" stroke-dasharray="3 3"/>
+            <rect x="100" y="200" width="100" height="70" rx="2" stroke="#b5a070" stroke-width="1.2" fill="rgba(255,255,255,0.1)"/>
+            <line x1="150" y1="200" x2="150" y2="270" stroke="#b5a070" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <rect x="120" y="235" width="60" height="14" rx="1" fill="rgba(194,178,128,0.15)"/>
+            <text x="150" y="330" text-anchor="middle" font-family="'Playfair Display', serif" font-size="11" fill="#b5a070" letter-spacing="2" opacity="0.6">OASIS</text>
+          </svg>
+          <div class="hero__badge"><strong>100%</strong>Organic Cotton</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="trust-bar">
+    <div class="trust-bar__inner container">
+      <span class="trust-bar__item">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        安心购物 · 30 天退换
+      </span>
+      <span class="trust-bar__item">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        全球免运费
+      </span>
+      <span class="trust-bar__item">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        碳中和发货
+      </span>
+    </div>
+  </div>
+  <section class="comparison" id="comparison">
+    <div class="container">
+      <div class="comparison__header">
+        <p class="section-label">Why Oasis</p>
+        <h2 class="section-title">通勤帆布包，本应如此。</h2>
+        <p class="section-desc">我们重新审视了每一个使用场景，从防盗到收纳，让你的日常携带效率翻倍。</p>
+      </div>
+      <div class="comparison__table">
+        <div class="comparison__table-header">传统帆布包</div>
+        <div class="comparison__table-header">Oasis 帆布包</div>
+        <div class="comparison__row">
+          <div class="comparison__cell">
+            <span class="comparison__cross"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+            无分区，物品混放
+          </div>
+          <div class="comparison__cell">
+            <span class="comparison__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+            专属电脑保护层 + 10个收纳袋
+          </div>
+        </div>
+        <div class="comparison__row">
+          <div class="comparison__cell">
+            <span class="comparison__cross"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+            不防水，遇雨即湿
+          </div>
+          <div class="comparison__cell">
+            <span class="comparison__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+            防泼水蜡染涂层，全天候防护
+          </div>
+        </div>
+        <div class="comparison__row">
+          <div class="comparison__cell">
+            <span class="comparison__cross"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+            开口设计，不防盗
+          </div>
+          <div class="comparison__cell">
+            <span class="comparison__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+            磁吸锁扣 + 隐藏拉链仓，双重防盗
+          </div>
+        </div>
+        <div class="comparison__footer">
+          <a href="#" onclick="document.getElementById('subscribe').scrollIntoView({behavior:'smooth'});return false">
+            立即购买 Oasis Tote — $79
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features__header">
+        <p class="section-label">Core Features</p>
+        <h2 class="section-title">为通勤而生的细节设计</h2>
+        <p class="section-desc">每一个功能都来自对城市通勤者真实需求的观察。</p>
+      </div>
+      <div class="features__grid">
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="9" y1="3" x2="9" y2="20"/></svg>
+          </div>
+          <h3 class="feature-card__title">15寸电脑保护仓</h3>
+          <p class="feature-card__desc">独立加厚软垫隔层，可容纳 15 寸 MacBook 及以下尺寸笔记本，防震抗压，告别磕碰焦虑。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><line x1="12" y1="2.69" x2="12" y2="16"/></svg>
+          </div>
+          <h3 class="feature-card__title">防泼水蜡染面料</h3>
+          <p class="feature-card__desc">传统蜡染工艺结合现代防水技术，雨水在表面凝结成珠滑落，内部始终保持干爽，同时保留帆布的天然呼吸质感。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 class="feature-card__title">10个分类收纳袋</h3>
+          <p class="feature-card__desc">精准分区：钥匙挂扣、手机速取袋、笔插位、卡位、充电宝仓⋯⋯每件物品都有自己的位置，告别翻找。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="subscribe" id="subscribe">
+    <div class="subscribe__inner">
+      <p class="section-label">Get 10% Off</p>
+      <h2 class="section-title">订阅获取九折优惠码</h2>
+      <p class="section-desc">成为 Oasis 社区成员，第一时间获得新品发布、可持续生活指南和专属折扣。</p>
+      <form class="subscribe__form" id="subscribe-form" onsubmit="return handleSubscribe(event)">
+        <input type="email" id="email-input" placeholder="输入你的邮箱地址" required aria-label="邮箱地址">
+        <button type="submit">订阅并获取优惠码</button>
+      </form>
+      <p class="subscribe__note">我们尊重你的隐私，绝不会发送垃圾邮件。可随时退订。</p>
+      <div id="subscribe-success" style="display:none;margin-top:24px;padding:20px;background:#fff;border:1px solid #c2b280;color:#5a5548;font-size:0.9rem;">
+        ✅ 感谢订阅！你的九折优惠码 <strong style="color:#c2b280;">OASIS10</strong> 已生效，结账时自动使用。
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">Oasis</div>
+      <nav class="site-footer__links">
+        <a href="#">About</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Shipping</a>
+        <a href="#">Contact</a>
+      </nav>
+      <div class="site-footer__copy">© 2026 Oasis. All rights reserved. — Made with care for the planet.</div>
+    </div>
+  </footer>
+  <script>
+    function handleSubscribe(e) {
+      e.preventDefault();
+      var input = document.getElementById('email-input');
+      var success = document.getElementById('subscribe-success');
+      var form = document.getElementById('subscribe-form');
+      var email = input.value.trim();
+      if (!email) return false;
+      form.style.display = 'none';
+      success.style.display = 'block';
+      return false;
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        var t = document.querySelector(this.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
